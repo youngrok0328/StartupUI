@@ -4,10 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PetFlow 대시보드 | IoT 펫 케어</title>
+  <meta name="theme-color" content="#0b63f6" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css" />
+  <link rel="manifest" href="./manifest.json" />
 </head>
 <body>
   <header class="site-header">
@@ -21,7 +24,7 @@
       </nav>
       <div class="logo">PetFlow</div>
       <div class="nav-actions">
-        <a class="ghost" href="#download">앱 다운로드</a>
+        <a class="ghost" href="#app">앱 보기</a>
         <button class="primary" id="nav-toggle" aria-label="메뉴 열기">☰</button>
       </div>
     </div>
@@ -31,7 +34,7 @@
       <a href="#details">상세</a>
       <a href="#alerts">알림</a>
       <a href="#register">반려동물 등록</a>
-      <a href="#download">앱 다운로드</a>
+      <a href="#app">앱 보기</a>
     </div>
   </header>
 
@@ -117,6 +120,109 @@
       </div>
     </section>
   </main>
+
+  <section class="app-section" id="app">
+    <div class="section-header">
+      <div>
+        <p class="eyebrow">앱 모드</p>
+        <h2>모바일 앱처럼 설치하고 사용하세요</h2>
+        <p class="lede">홈 화면에 추가하거나 스토어 없이 웹앱으로 실행해 반려동물 지표를 빠르게 확인할 수 있어요.</p>
+      </div>
+    </div>
+
+    <div class="app-grid">
+      <div class="app-copy">
+        <div class="app-card">
+          <h3>주요 기능</h3>
+          <ul>
+            <li>실시간 화장실·급식기·급수기·펫도어 지표 확인</li>
+            <li>최근 사용 로그와 빠른 알림 피드</li>
+            <li>반려동물 기본 정보 저장 및 프로필 카드 표시</li>
+          </ul>
+        </div>
+        <div class="app-steps">
+          <h4>앱으로 설치하기</h4>
+          <ol>
+            <li>크롬, 엣지, 사파리로 이 페이지를 열고 공유/옵션 메뉴에서 “홈 화면에 추가”를 선택하세요.</li>
+            <li>아이콘이 생성되면 네이티브 앱처럼 전체 화면으로 실행됩니다.</li>
+            <li>오프라인에서도 마지막으로 본 데이터를 캐싱해 표시합니다.</li>
+          </ol>
+          <div class="vs-note">
+            <strong>Visual Studio 2022 연동</strong>
+            <p>솔루션에 이 폴더를 추가한 뒤 <code>index.html</code>을 시작 페이지로 지정하거나 IIS Express 정적 사이트로 실행하면 됩니다. Live Preview 확장을 사용하면 즉시 수정 결과를 볼 수 있어요.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="phone-frame">
+        <div class="phone-status">
+          <span class="pill pill-primary">앱 미리보기</span>
+          <span class="mini">실시간 동기화</span>
+        </div>
+        <div class="phone-body">
+          <div class="app-screen active" data-screen="home">
+            <div class="app-hero-card">
+              <div>
+                <p class="mini">오늘 요약</p>
+                <h3>반려동물 상태를 한눈에</h3>
+              </div>
+              <span class="badge">자동 새로고침</span>
+            </div>
+            <div class="app-cards" id="app-overview"></div>
+          </div>
+          <div class="app-screen" data-screen="device">
+            <div class="app-device-tabs" id="app-device-tabs"></div>
+            <div class="app-chart-card">
+              <div class="chart-header">
+                <h4 class="subheading" id="app-chart-title">지표 그래프</h4>
+                <span class="mini" id="app-chart-subtitle">최근 사용</span>
+              </div>
+              <svg id="app-chart" viewBox="0 0 280 160" role="img" aria-label="모바일 그래프"></svg>
+              <ul class="metric-list compact" id="app-metrics"></ul>
+            </div>
+            <div class="app-log">
+              <h4 class="subheading">최근 로그</h4>
+              <ul id="app-notes"></ul>
+            </div>
+          </div>
+          <div class="app-screen" data-screen="pet">
+            <div class="app-profile">
+              <div class="avatar" id="app-avatar">🐾</div>
+              <div>
+                <p class="mini">프로필</p>
+                <h4 id="app-pet-name">등록 전</h4>
+                <p class="muted" id="app-pet-meta">이름, 나이, 체중을 저장해 주세요.</p>
+              </div>
+            </div>
+            <form class="app-form" id="app-form">
+              <label>
+                <span>이름</span>
+                <input type="text" id="app-name" placeholder="예: 모카" />
+              </label>
+              <label>
+                <span>나이</span>
+                <input type="number" id="app-age" min="0" placeholder="예: 3" />
+              </label>
+              <label>
+                <span>체중 (kg)</span>
+                <input type="number" id="app-weight" step="0.1" min="0" placeholder="예: 5.8" />
+              </label>
+              <label>
+                <span>프로필 이모지</span>
+                <input type="text" id="app-emoji" maxlength="2" placeholder="🐾" />
+              </label>
+              <button type="submit" class="primary full">저장</button>
+            </form>
+          </div>
+        </div>
+        <div class="phone-nav">
+          <button type="button" class="active" data-screen="home">요약</button>
+          <button type="button" data-screen="device">디바이스</button>
+          <button type="button" data-screen="pet">프로필</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section class="device-details" id="details">
     <div class="section-header">
@@ -214,19 +320,19 @@
     <form class="form-grid">
       <label>
         <span>이름</span>
-        <input type="text" placeholder="예: 만복이" required />
+        <input type="text" placeholder="예: 모카" required />
       </label>
       <label>
         <span>나이</span>
-        <input type="number" min="0" placeholder="예: 5" required />
+        <input type="number" min="0" placeholder="예: 3" required />
       </label>
       <label>
         <span>체중 (kg)</span>
-        <input type="number" step="0.1" min="0" placeholder="예: 4.5" required />
+        <input type="number" step="0.1" min="0" placeholder="예: 5.8" required />
       </label>
       <label>
         <span>품종</span>
-        <input type="text" placeholder="예: 스노우뱅갈" />
+        <input type="text" placeholder="예: 코리안숏헤어" />
       </label>
       <label class="full">
         <span>프로필 사진</span>
@@ -234,7 +340,7 @@
       </label>
       <label class="full">
         <span>특이 사항</span>
-        <textarea rows="3" placeholder="예: 소고기먹으면 설사함"></textarea>
+        <textarea rows="3" placeholder="예: 닭 알레르기 있음, 실외 산책 주 3회"></textarea>
       </label>
       <button type="submit" class="primary full">등록하기</button>
     </form>

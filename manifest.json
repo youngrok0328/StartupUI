@@ -1,0 +1,21 @@
+{
+  "name": "PetFlow 앱",
+  "short_name": "PetFlow",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b63f6",
+  "theme_color": "#0b63f6",
+  "description": "화장실·급식기·급수기·펫도어 IoT 대시보드를 모바일 앱처럼 사용하세요.",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

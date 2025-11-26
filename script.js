@@ -11,6 +11,23 @@ const detailNotes = document.getElementById('detail-notes');
 const chartTitle = document.getElementById('chart-title');
 const chartSubtitle = document.getElementById('chart-subtitle');
 const detailChart = document.getElementById('detail-chart');
+const appOverview = document.getElementById('app-overview');
+const appDeviceTabs = document.getElementById('app-device-tabs');
+const appChart = document.getElementById('app-chart');
+const appChartTitle = document.getElementById('app-chart-title');
+const appChartSubtitle = document.getElementById('app-chart-subtitle');
+const appMetrics = document.getElementById('app-metrics');
+const appNotes = document.getElementById('app-notes');
+const appScreens = document.querySelectorAll('.app-screen');
+const appNavButtons = document.querySelectorAll('.phone-nav button');
+const appPetName = document.getElementById('app-pet-name');
+const appPetMeta = document.getElementById('app-pet-meta');
+const appAvatar = document.getElementById('app-avatar');
+const appForm = document.getElementById('app-form');
+const appNameInput = document.getElementById('app-name');
+const appAgeInput = document.getElementById('app-age');
+const appWeightInput = document.getElementById('app-weight');
+const appEmojiInput = document.getElementById('app-emoji');
 
 const deviceData = {
   toilet: {
@@ -117,16 +134,18 @@ if (navToggle && drawer) {
 
 window.addEventListener('load', ensureStyles);
 
-const renderChart = (chartEl, chart) => {
+const renderChart = (chartEl, chart, options = {}) => {
   if (!chartEl || !chart) return;
   while (chartEl.firstChild) chartEl.removeChild(chartEl.firstChild);
 
-  const width = 320;
-  const height = 180;
-  const padding = 20;
+  const width = options.width || 320;
+  const height = options.height || 180;
+  const padding = options.padding || 20;
   const data = chart.data || [];
   const max = Math.max(...data, 1);
   const barWidth = (width - padding * 2) / (data.length || 1);
+
+  chartEl.setAttribute('viewBox', `0 0 ${width} ${height}`);
 
   data.forEach((value, index) => {
     const barHeight = ((height - padding * 2) * value) / max;
@@ -205,3 +224,114 @@ deviceCards.forEach((card) => {
 });
 
 renderDetail('toilet');
+
+const appState = { device: 'toilet', pet: null };
+
+const renderAppTabs = () => {
+  if (!appDeviceTabs) return;
+  appDeviceTabs.innerHTML = '';
+  Object.keys(deviceData).forEach((key) => {
+    const btn = document.createElement('button');
+    btn.className = 'chip';
+    btn.type = 'button';
+    btn.dataset.device = key;
+    btn.textContent = { toilet: '화장실', feeder: '급식기', water: '급수기', door: '펫도어' }[key];
+    btn.addEventListener('click', () => renderAppDevice(key));
+    appDeviceTabs.appendChild(btn);
+  });
+};
+
+const renderAppOverview = () => {
+  if (!appOverview) return;
+  appOverview.innerHTML = '';
+  Object.entries(deviceData).forEach(([key, data]) => {
+    const card = document.createElement('button');
+    card.className = 'app-card mini';
+    card.type = 'button';
+    card.innerHTML = `<p class="label">${data.eyebrow.replace(' · 오늘', '')}</p><h4>${data.metrics[0].value}</h4><p class="muted">${data.title}</p>`;
+    card.addEventListener('click', () => {
+      switchScreen('device');
+      renderAppDevice(key);
+    });
+    appOverview.appendChild(card);
+  });
+};
+
+const renderAppDevice = (deviceKey) => {
+  const data = deviceData[deviceKey];
+  if (!data || !appMetrics || !appNotes) return;
+
+  appState.device = deviceKey;
+
+  if (appChartTitle) appChartTitle.textContent = data.chart.title;
+  if (appChartSubtitle) appChartSubtitle.textContent = data.chart.subtitle;
+  renderChart(appChart, data.chart, { width: 280, height: 160, padding: 18 });
+
+  appMetrics.innerHTML = '';
+  data.metrics.forEach((metric) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<span>${metric.label}</span><strong>${metric.value}</strong>`;
+    appMetrics.appendChild(li);
+  });
+
+  appNotes.innerHTML = '';
+  data.notes.forEach((note) => {
+    const li = document.createElement('li');
+    li.textContent = note;
+    appNotes.appendChild(li);
+  });
+
+  if (appDeviceTabs) {
+    appDeviceTabs.querySelectorAll('.chip').forEach((chip) => {
+      chip.classList.toggle('active', chip.dataset.device === deviceKey);
+    });
+  }
+};
+
+const switchScreen = (screen) => {
+  if (!appScreens.length) return;
+  appScreens.forEach((panel) => {
+    panel.classList.toggle('active', panel.dataset.screen === screen);
+  });
+  appNavButtons.forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.screen === screen);
+  });
+};
+
+appNavButtons.forEach((btn) => {
+  btn.addEventListener('click', () => switchScreen(btn.dataset.screen));
+});
+
+const updatePetProfile = (payload) => {
+  const { name, age, weight, emoji } = payload;
+  if (appPetName) appPetName.textContent = name || '등록 전';
+  if (appPetMeta) {
+    const meta = [age ? `${age}세` : '', weight ? `${weight}kg` : ''].filter(Boolean).join(' · ');
+    appPetMeta.textContent = meta || '이름, 나이, 체중을 저장해 주세요.';
+  }
+  if (appAvatar) appAvatar.textContent = emoji || '🐾';
+  appState.pet = payload;
+};
+
+if (appForm) {
+  appForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    updatePetProfile({
+      name: appNameInput?.value?.trim(),
+      age: appAgeInput?.value?.trim(),
+      weight: appWeightInput?.value?.trim(),
+      emoji: appEmojiInput?.value?.trim(),
+    });
+  });
+}
+
+renderAppTabs();
+renderAppOverview();
+renderAppDevice(appState.device);
+switchScreen('home');
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
