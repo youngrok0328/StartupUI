@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PetFlow 대시보드 | IoT 펫 케어</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-container">
+      <nav class="nav-links">
+        <a href="#overview">요약</a>
+        <a href="#devices">디바이스</a>
+        <a href="#details">상세</a>
+        <a href="#alerts">알림</a>
+        <a href="#register">반려동물 등록</a>
+      </nav>
+      <div class="logo">PetFlow</div>
+      <div class="nav-actions">
+        <a class="ghost" href="#download">앱 다운로드</a>
+        <button class="primary" id="nav-toggle" aria-label="메뉴 열기">☰</button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="#overview">요약</a>
+      <a href="#devices">디바이스</a>
+      <a href="#details">상세</a>
+      <a href="#alerts">알림</a>
+      <a href="#register">반려동물 등록</a>
+      <a href="#download">앱 다운로드</a>
+    </div>
+  </header>
+
+  <main class="page" id="overview">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">실시간 IoT 연동</p>
+        <h1>화장실·급식기·급수기·펫도어를 한눈에</h1>
+        <p class="lede">각 기기의 사용량, 머무른 시간, 출입 횟수를 실시간으로 모아보고 그래프로 비교하세요.</p>
+        <div class="hero-actions">
+          <button class="primary large">무료로 시작하기</button>
+          <button class="ghost large">데모 보기</button>
+        </div>
+      </div>
+      <div class="hero-visual" id="devices">
+        <div class="panel-stack">
+          <div class="panel highlight">
+            <div class="panel-header">
+              <span class="pill pill-primary">오늘</span>
+              <span class="mini">실시간 동기화</span>
+            </div>
+            <div class="stats-grid">
+              <div class="stat">
+                <p class="label">화장실 사용</p>
+                <h3>4회</h3>
+                <p class="muted">평균 2.8분</p>
+              </div>
+              <div class="stat">
+                <p class="label">급식 섭취량</p>
+                <h3>145 g</h3>
+                <p class="muted">섭취 12분</p>
+              </div>
+              <div class="stat">
+                <p class="label">음수량</p>
+                <h3>420 ml</h3>
+                <p class="muted">필터 5일 남음</p>
+              </div>
+              <div class="stat">
+                <p class="label">펫도어 출입</p>
+                <h3>7회</h3>
+                <p class="muted">실내 체류 68%</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel cards">
+            <div class="card-row">
+              <div class="card mini">
+                <p class="label">화장실</p>
+                <h4>규칙적</h4>
+                <p class="muted">최근 3일 패턴 안정</p>
+              </div>
+              <div class="card mini">
+                <p class="label">급식기</p>
+                <h4>자동 스케줄</h4>
+                <p class="muted">07:30 · 18:30 완료</p>
+              </div>
+              <div class="card mini">
+                <p class="label">급수기</p>
+                <h4>충분</h4>
+                <p class="muted">수위 78%</p>
+              </div>
+              <div class="card mini">
+                <p class="label">펫도어</p>
+                <h4>이상 없음</h4>
+                <p class="muted">알림 0건</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel alerts" id="alerts">
+            <div class="panel-header">
+              <span class="pill">알림</span>
+              <a class="mini" href="#">로그 전체보기</a>
+            </div>
+            <ul class="alert-list">
+              <li><span class="dot blue"></span> 급식기 섭취 속도 평소보다 느림</li>
+              <li><span class="dot green"></span> 필터 수위 정상</li>
+              <li><span class="dot orange"></span> 화장실 머무른 시간 5분 이상 감지</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="device-details" id="details">
+    <div class="section-header">
+      <div>
+        <p class="eyebrow">상세 보기</p>
+        <h2>디바이스별 상세 지표</h2>
+        <p class="lede">카드를 클릭하면 최근 패턴과 그래프를 확인할 수 있어요.</p>
+      </div>
+      <div class="chip-row">
+        <span class="chip active" data-device="toilet">화장실</span>
+        <span class="chip" data-device="feeder">급식기</span>
+        <span class="chip" data-device="water">급수기</span>
+        <span class="chip" data-device="door">펫도어</span>
+      </div>
+    </div>
+
+    <div class="detail-layout">
+      <div class="device-list">
+        <button class="device-card active" data-device="toilet">
+          <div>
+            <p class="label">화장실</p>
+            <h4>규칙적 사용</h4>
+            <p class="muted">오늘 4회 · 평균 2.8분</p>
+          </div>
+          <span class="pill pill-primary">상세</span>
+        </button>
+        <button class="device-card" data-device="feeder">
+          <div>
+            <p class="label">급식기</p>
+            <h4>자동 스케줄</h4>
+            <p class="muted">2회 급여 · 섭취 12분</p>
+          </div>
+          <span class="pill">상세</span>
+        </button>
+        <button class="device-card" data-device="water">
+          <div>
+            <p class="label">급수기</p>
+            <h4>충분</h4>
+            <p class="muted">음수량 420 ml</p>
+          </div>
+          <span class="pill">상세</span>
+        </button>
+        <button class="device-card" data-device="door">
+          <div>
+            <p class="label">펫도어</p>
+            <h4>활동성 높음</h4>
+            <p class="muted">출입 7회 · 실내 68%</p>
+          </div>
+          <span class="pill">상세</span>
+        </button>
+      </div>
+
+      <div class="detail-panel">
+        <div class="detail-header">
+          <div>
+            <p class="eyebrow" id="detail-eyebrow">화장실 · 오늘</p>
+            <h3 id="detail-title">사용 패턴이 규칙적이에요</h3>
+            <p class="muted" id="detail-desc">평균 머무른 시간은 2.8분, 오늘 총 4회 사용했어요.</p>
+          </div>
+          <div class="detail-tags" id="detail-tags">
+            <span class="badge">실시간 동기화</span>
+            <span class="badge badge-soft">건강 체크</span>
+          </div>
+        </div>
+
+        <div class="detail-grid">
+          <div>
+            <h4 class="subheading">핵심 지표</h4>
+            <ul class="metric-list" id="detail-metrics"></ul>
+          </div>
+          <div class="chart-card">
+            <div class="chart-header">
+              <h4 class="subheading" id="chart-title">머무른 시간(분)</h4>
+              <span class="mini" id="chart-subtitle">최근 7회</span>
+            </div>
+            <svg id="detail-chart" viewBox="0 0 320 180" role="img" aria-label="디바이스 그래프"></svg>
+          </div>
+        </div>
+
+        <div class="detail-notes">
+          <h4 class="subheading">세부 로그</h4>
+          <ul id="detail-notes"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pet-form" id="register">
+    <div>
+      <p class="eyebrow">반려동물 등록</p>
+      <h2>아이의 기본 정보를 등록하세요</h2>
+      <p class="lede">이름, 나이, 체중, 프로필 사진을 저장하고 디바이스 기록과 연결할 수 있어요.</p>
+    </div>
+
+    <form class="form-grid">
+      <label>
+        <span>이름</span>
+        <input type="text" placeholder="예: 만복이" required />
+      </label>
+      <label>
+        <span>나이</span>
+        <input type="number" min="0" placeholder="예: 5" required />
+      </label>
+      <label>
+        <span>체중 (kg)</span>
+        <input type="number" step="0.1" min="0" placeholder="예: 4.5" required />
+      </label>
+      <label>
+        <span>품종</span>
+        <input type="text" placeholder="예: 스노우뱅갈" />
+      </label>
+      <label class="full">
+        <span>프로필 사진</span>
+        <input type="file" accept="image/*" />
+      </label>
+      <label class="full">
+        <span>특이 사항</span>
+        <textarea rows="3" placeholder="예: 소고기먹으면 설사함"></textarea>
+      </label>
+      <button type="submit" class="primary full">등록하기</button>
+    </form>
+  </section>
+
+  <footer class="site-footer" id="download">
+    <div class="footer-brand">PetFlow · 실시간 펫 케어 대시보드</div>
+    <div class="social-icons">
+      <a href="#" aria-label="Instagram" class="icon">i</a>
+      <a href="#" aria-label="YouTube" class="icon">▶</a>
+    </div>
+    <p class="footer-note">© 2024 PetFlow. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
